@@ -152,3 +152,6 @@ hide_posts:
   # Generators in the blocklist can *not* access the hidden posts.
   # The allowlist has higher priority than the blocklist, if both set.
   # blocklist_generators: ['*']
+# Public site search index, generated locally without third-party search services.
+search:
+  path: site-search.json
