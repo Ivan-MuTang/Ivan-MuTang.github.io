@@ -1,18 +1,10 @@
 #sidebar
   #menu-mask
   #sidebar-menus
-    .avatar-img.is-center
-      img(src=url_for(theme.avatar.img) onerror=`onerror=null;src='${theme.error_img.flink}'` alt="avatar")
-    .sidebar-site-data.site-data.is-center
-      a(href=url_for(config.archive_dir) + '/')
-        .headline= _p('aside.articles') 
-        .length-num= site.posts.length
-      a(href=url_for(config.tag_dir) + '/' )
-        .headline= _p('aside.tags')
-        .length-num= site.tags.length
-      a(href=url_for(config.category_dir) + '/')
-        .headline= _p('aside.categories') 
-        .length-num= site.categories.length
-
-    hr.custom-hr
+    .mobile-company-brand
+      a(href='/') JISI 集思科技
+      p 工业视觉检测 · 软件与应用
     !=partial('includes/header/menu_item', {}, {cache: true})
+    .mobile-company-support
+      a(href='/downloads/') 下载与版本支持
+      a(href='tel:18029199900') 180 2919 9900

@@ -1,0 +1,10 @@
+extends includes/layout.pug
+
+block content
+  .company-document
+    header.company-page-heading
+      p.eyebrow= page.eyebrow || 'JISI / INDUSTRIAL VISION'
+      h1= page.title
+      if page.description
+        p= page.description
+    article#article-container.company-document-body!= page.content

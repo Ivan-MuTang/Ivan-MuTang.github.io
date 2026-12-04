@@ -19,3 +19,14 @@ VisionFlow 电子说明书维护
 本次不更换主题、不升级依赖、不改变原文章短链接；原 Releases 旧地址 /sk3sbo/ 保留兼容跳转。
 
 public、db.json 和 .deploy_git 为本地生成内容。历史上已跟踪的文件本次不批量删除；后续清理版本库前另行确认。
+
+官网页面维护（2026-12-04）
+首页固定区域：themes/butterfly/layout/includes/company-home.pug。
+公共样式：source/css/company.css；公共导航：themes/butterfly/_config.yml 中的 menu。
+产品、应用、下载、联系页面：source/products、source/applications、source/downloads、source/contact。
+新增文章仍放在 source/_posts，保留现有文件属性与 abbrlink 规则。
+首页“最新技术资料”自动按发布日期显示最新三篇公开文章；完整资料目录自动更新和分页。
+hidden: true 的文章不进入首页和公开资料列表，仍通过原网址直接访问。不要为了展示更改原有隐藏属性。
+文章、隐藏规则和手册检查：npm run test:core、npm run test:site、npm run test:manual（先构建）。
+当前实际自动部署仓库：origin1（Ivan-MuTang/Ivan-MuTang.github.io），master 分支连接现有 Vercel 网站。
+调整前备份位于同级 blog-backups/before-professional-redesign-20261204-134644；本地 Git 恢复标签同名 backup/before-professional-redesign-20261204-134644。

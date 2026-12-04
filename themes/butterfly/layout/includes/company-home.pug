@@ -1,0 +1,143 @@
+//- The article filter is independent of presentation; original front matter stays untouched.
+- const publicPosts = site.posts.sort('-date').filter(p => p.published !== false && !p[config.hide_posts.filter || 'hidden'] && !p.noindex).limit(3).toArray()
+.company-home
+  section.company-hero
+    .company-container.hero-grid
+      .hero-copy
+        p.eyebrow JISI · INDUSTRIAL VISION
+        h1 让每一次检测，#[br]都有据可依。
+        p.hero-summary 从尺寸测量到外观缺陷，从单相机到多工位。#[br.desktop-break]用 VisionFlow 构建清晰、可追溯的工业视觉检测流程。
+        .hero-actions
+          a.company-button.primary(href='/products/') 了解 VisionFlow #[span(aria-hidden='true') ↗]
+          a.company-button.secondary(href='/visionflow/') 查看使用手册 #[span(aria-hidden='true') →]
+        .hero-topics
+          span 尺寸测量
+          span 缺陷检测
+          span 多工位协同
+      .hero-visual
+        .inspection-frame
+          .frame-bar
+            span.frame-dots(aria-hidden='true') ● ● ●
+            span VISIONFLOW / MEASUREMENT
+            span.frame-status 检测界面示例
+          img.hero-inspection(src='/visionflow/assets/product-measurements.png' alt='VisionFlow 对连接器针脚进行间距和尺寸测量的实际软件界面' width='1353' height='310' loading='eager' fetchpriority='high')
+          .frame-foot
+            span 从图像到测量结果
+            span IMAGE → MEASURE → RESULT
+        .workflow-strip
+          each step, i in ['图像采集', '定位与测量', '结果判定', '信号输出']
+            .workflow-step
+              span.step-number= '0' + (i + 1)
+              span= step
+        p.visual-note 软件界面示例 · 实际检测效果取决于成像与参数设置
+    .company-container.hero-baseline
+      span 为现场应用而设计
+      p 可视化流程 #[span /] 灵活的算法组合 #[span /] 从调试到生产
+  section.company-section#capabilities
+    .company-container
+      .section-heading
+        div
+          p.eyebrow WHAT WE DO
+          h2 把检测需求，变成可执行的流程。
+        p 从图像采集、算法处理到结果输出，#[br]在同一套工作流中完成配置与调试。
+      .capability-grid
+        each item, i in [{title:'尺寸与几何测量',text:'间距、角度、共面度与阵列测量，结合比例尺、补偿和独立容差完成判定。',href:'/visionflow/geometry/',icon:'ruler-combined'},{title:'外观与轮廓缺陷',text:'通过 BLOB、边缘及矩形目标检测，识别数量异常、边缘凹缺与内部斑点。',href:'/visionflow/tools/rectangle-defects/',icon:'vector-square'},{title:'定位与识别',text:'组合模板定位、颜色分析及 AI / OCR 工具，为后续检测提供依据。',href:'/visionflow/tools/',icon:'crosshairs'},{title:'多相机与工位',text:'按工位组织检测流程，在多相机预览中查看图像、结果与运行状态。',href:'/visionflow/cameras/',icon:'camera'},{title:'设备信号与通讯',text:'根据现场设备配置 IO、TCP 等信号接口，衔接检测触发与结果输出。',href:'/visionflow/io/',icon:'network-wired'},{title:'生产统计与看板',text:'记录生产计数与良率，将设备及工位数据上报至生产统计服务。',href:'/visionflow/server/',icon:'chart-line'}]
+          a.capability-card(href=item.href)
+            .capability-top
+              i.fas(class='fa-'+item.icon aria-hidden='true')
+              span.card-number= '0' + (i+1)
+            h3= item.title
+            p= item.text
+            span.card-link 了解更多 #[span(aria-hidden='true') ↗]
+  section.company-section.product-section#visionflow
+    .company-container.product-grid
+      .product-screen
+        .screen-label #[span.screen-indicator(aria-hidden='true')] VISIONFLOW WORKSPACE
+        a(href='/visionflow/assets/flow-editor.png' target='_blank' rel='noopener' aria-label='查看完整流程编辑界面')
+          img(src='/visionflow/assets/flow-editor.png' alt='VisionFlow 可视化流程编辑工作区示例' width='1904' height='1027')
+        p 通过节点连接，组织图像、算法与输出。界面示例来自较早版本。
+      .product-copy
+        p.eyebrow SOFTWARE / VISIONFLOW
+        h2 看清每个环节，#[br]掌握整个流程。
+        p 图像从哪里来、测量使用哪些数据、异常发生在哪个环节，都可以沿着流程逐项核对。
+        ul.product-features
+          li 可视化节点编排与上游数据选择
+          li ROI、抓点与测量结果叠加显示
+          li 完整参数配置与现场快速调参
+          li 多工位预览、生产计数及统计上报
+        a.text-link(href='/products/') 探索产品功能 #[span(aria-hidden='true') →]
+  section.company-section#applications
+    .company-container
+      .section-heading
+        div
+          p.eyebrow APPLICATIONS
+          h2 从实际工件出发。
+        a.text-link(href='/applications/') 查看应用方向 #[span(aria-hidden='true') →]
+      .application-grid
+        a.application-card(href='/applications/#connector')
+          .application-art.pin-art(aria-hidden='true')
+            each n in [1,2,3,4,5,6,7,8]
+              span
+          .application-content
+            span.small-label CONNECTOR
+            h3 连接器与 PIN 针
+            p 针脚间距、共面度、轮廓凹缺与内部斑点。
+            span.card-link 查看检测思路 ↗
+        a.application-card(href='/applications/#assembly')
+          .application-art.assembly-art(aria-hidden='true')
+            .assembly-outline
+              .assembly-circle
+              .assembly-slot
+              .assembly-slot
+          .application-content
+            span.small-label ASSEMBLY
+            h3 零件与装配检测
+            p 数量、有无、位置及颜色，按实际成像组合检测。
+            span.card-link 查看检测思路 ↗
+        a.application-card(href='/applications/#identification')
+          .application-art.code-art(aria-hidden='true')
+            span JISI
+            .scan-line
+          .application-content
+            span.small-label IDENTIFICATION
+            h3 字符与标识识别
+            p 字符读取、标识核对，与结果判定和设备输出衔接。
+            span.card-link 查看检测思路 ↗
+      p.section-note 图形为应用示意，具体方案需结合产品样件与现场成像验证。
+  section.company-section.resources-section#resources
+    .company-container
+      .section-heading
+        div
+          p.eyebrow KNOWLEDGE & SUPPORT
+          h2 让使用和维护，更有章可循。
+        a.text-link(href='/archives/') 全部技术资料 #[span(aria-hidden='true') →]
+      .resource-feature-grid
+        a.resource-feature(href='/visionflow/')
+          span.resource-icon(aria-hidden='true') ↗
+          span.small-label DOCUMENTATION
+          h3 VisionFlow 使用手册
+          p 从安装部署、首次检测到工具参数和常见问题，按步骤查阅。
+          span.card-link 打开手册 →
+        a.resource-feature(href='/downloads/')
+          span.resource-icon(aria-hidden='true') ↓
+          span.small-label DOWNLOADS
+          h3 下载与版本资料
+          p 查看发布资料、部署说明与升级前的准备事项。
+          span.card-link 前往下载与支持 →
+      .latest-heading
+        h3 最新技术资料
+        span 公开文章随更新自动收录
+      .latest-grid
+        each article in publicPosts
+          a.latest-card(href=url_for(article.path))
+            time(datetime=date_xml(article.date))= date(article.date, 'YYYY.MM.DD')
+            h3= article.title
+            p= truncate(strip_html(article.description || article.excerpt || article.content), {length: 88, omission:'…'})
+            span.card-link 阅读资料 ↗
+  section.contact-band
+    .company-container.contact-band-inner
+      div
+        p.eyebrow START WITH YOUR APPLICATION
+        h2 从一张产品图，聊起你的检测需求。
+        p 带上样件图片、关注的缺陷和节拍要求，一起明确检测方向。
+      a.company-button.primary(href='/contact/') 联系技术支持 #[span(aria-hidden='true') ↗]

@@ -10,7 +10,8 @@
     "test:markdown": "node tests/markdown-compatibility.cjs",
     "test:styles": "node tests/stylus-compatibility.cjs",
     "test:core": "node tests/core-compatibility.cjs",
-    "test:manual": "node tests/manual-compatibility.cjs"
+    "test:manual": "node tests/manual-compatibility.cjs",
+    "test:site": "node tests/site-presentation.cjs"
   },
   "hexo": {
     "version": "8.1.2"

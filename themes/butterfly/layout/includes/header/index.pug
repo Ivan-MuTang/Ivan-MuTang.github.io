@@ -1,4 +1,4 @@
-if !theme.disable_top_img && page.top_img !== false
+if !corporateHome && !corporatePage && !theme.disable_top_img && page.top_img !== false
   if is_post()
     - var top_img = page.top_img || page.cover || theme.default_top_img
   else if is_page()

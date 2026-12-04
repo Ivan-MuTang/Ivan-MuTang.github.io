@@ -10,8 +10,11 @@ nav:
 # Menu 目錄
 menu:
   首页: / || fas fa-home
-  文章归档: /archives/ || fas fa-archive
-  VisionFlow 手册: /visionflow/ || fas fa-book-open
+  产品介绍: /products/ || fas fa-desktop
+  应用方向: /applications/ || fas fa-crosshairs
+  技术资料: /archives/ || fas fa-archive
+  使用手册: /visionflow/ || fas fa-book-open
+  联系我们: /contact/ || fas fa-envelope
   # Home: / || fas fa-home
   # Archives: /archives/ || fas fa-archive
   # Tags: /tags/ || fas fa-tags
@@ -225,11 +228,11 @@ aside:
   mobile: true # display on mobile
   position: right # left or right
   display:
-    archive: true
-    tag: true
-    category: true
+    archive: false
+    tag: false
+    category: false
   card_author:
-    enable: true
+    enable: false
     description: 人生不止眼前的苟且，还有诗与远方
     button:
       enable: true
@@ -237,7 +240,7 @@ aside:
       text: Follow Me
       link: https://jisicn.top
   card_announcement:
-    enable: true
+    enable: false
     content: 
         <div class="announcement_content">
         JISI集思科技
@@ -652,7 +655,7 @@ text_align_justify: false
 background:
 
 # Footer Background
-footer_bg: true
+footer_bg: false
 
 # Add mask to header or footer (为 header 或 footer 添加黑色半透遮罩)
 mask:
@@ -930,6 +933,7 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/site-reading.css">
+    - <link rel="stylesheet" href="/css/company.css">
     # - <link rel="stylesheet" href="/xxx.css">
   bottom:
     # - <script src="xxxx"></script>
