@@ -9,7 +9,8 @@
     "server": "hexo server",
     "test:markdown": "node tests/markdown-compatibility.cjs",
     "test:styles": "node tests/stylus-compatibility.cjs",
-    "test:core": "node tests/core-compatibility.cjs"
+    "test:core": "node tests/core-compatibility.cjs",
+    "test:manual": "node tests/manual-compatibility.cjs"
   },
   "hexo": {
     "version": "8.1.2"

@@ -3,5 +3,8 @@ extends includes/layout.pug
 block content
   include ./includes/mixins/post-ui.pug
   #recent-posts.recent-posts
+    a.manual-entry(href=url_for("/visionflow/"))
+      strong VisionFlow 使用手册
+      span 安装部署、操作流程、工具参数与常见问题
     +postUI
     include includes/pagination.pug

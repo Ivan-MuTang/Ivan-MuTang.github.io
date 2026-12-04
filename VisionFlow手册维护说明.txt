@@ -1,0 +1,21 @@
+VisionFlow 电子说明书维护
+
+手册首页：/visionflow/
+正文：source/visionflow/，每章一个目录下的 index.md。
+分组导航：source/_data/visionflow.json。
+专用布局：themes/butterfly/layout/visionflow.pug。
+样式与交互：source/visionflow/assets/manual.css、manual.js。
+索引生成：scripts/visionflow-manual.js；只索引公开内容，手册索引独立。
+博客阅读样式：source/css/site-reading.css。
+
+新增章节：复制一章的 front matter，修改 title / description / permalink / manual_group / manual_keywords；同时添加导航项。
+更新版本：先核对软件行为，再更新相应正文、版本记录和导航数据的 version / updated。
+截图：只使用可公开的软件界面，标记旧图差异，不放客户密钥、授权文件、私有模型或内部工程路径。
+
+本地检查：npm run build，然后 npm run test:manual。
+已有兼容性检查：npm run test:markdown、npm run test:styles、npm run test:core。
+预览：npm run server，访问 /visionflow/。
+发布：向现有 GitHub 仓库的生产分支推送，Vercel 继续运行 npm ci 和 npm run build，输出 public。
+本次不更换主题、不升级依赖、不改变原文章短链接；原 Releases 旧地址 /sk3sbo/ 保留兼容跳转。
+
+public、db.json 和 .deploy_git 为本地生成内容。历史上已跟踪的文件本次不批量删除；后续清理版本库前另行确认。

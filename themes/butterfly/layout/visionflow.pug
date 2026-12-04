@@ -1,0 +1,85 @@
+- const manual = site.data.visionflow
+- const current = url_for(page.path).replace(/index\.html$/, '')
+- const allPages = manual.groups.reduce((items, group) => items.concat(group.items), [])
+- const position = allPages.findIndex(item => item.href === current)
+- const previous = allPages[position - 1]
+- const next = allPages[position + 1]
+- const canonical = config.url.replace(/\/$/, '') + current
+doctype html
+html(lang="zh-CN")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    title= page.manual_home ? 'VisionFlow 使用手册 · JISI 集思科技' : page.title + ' · VisionFlow 使用手册 · JISI 集思科技'
+    meta(name="description" content=page.description)
+    meta(name="theme-color" content="#102131")
+    meta(property="og:type" content="article")
+    meta(property="og:title" content=page.manual_home ? 'VisionFlow 使用手册' : page.title + ' · VisionFlow 使用手册')
+    meta(property="og:description" content=page.description)
+    meta(property="og:url" content=canonical)
+    link(rel="canonical" href=canonical)
+    link(rel="stylesheet" href=url_for('/visionflow/assets/manual.css'))
+    script(src=url_for('/visionflow/assets/manual.js') defer)
+  body
+    a.skip-link(href="#manual-content") 跳到正文
+    header.manual-header
+      a.manual-brand(href=url_for('/visionflow/') aria-label="VisionFlow 手册首页")
+        strong JISI
+        span VisionFlow
+        span.brand-note 使用手册
+      .header-actions
+        button#manual-nav-toggle.nav-toggle(type="button" aria-controls="manual-nav" aria-expanded="false") 章节
+        button#manual-search-open(type="button" aria-haspopup="dialog")
+          span 搜索手册
+          kbd /
+        a.blog-link(href=url_for('/')) 返回博客
+    .manual-shell
+      aside#manual-nav.manual-nav(aria-label="手册章节")
+        .manual-edition
+          span 产品文档
+          strong= 'v' + manual.version
+        each group in manual.groups
+          details.nav-group(open=group.items.some(item => item.href === current))
+            summary= group.title
+            nav
+              each item in group.items
+                a(class=item.href === current ? 'active' : '' aria-current=item.href === current ? 'page' : null href=url_for(item.href))= item.title
+        .nav-footer 内容更新于 #{manual.updated}
+      main#manual-content.manual-content(tabindex="-1")
+        .page-path
+          a(href=url_for('/visionflow/')) 使用手册
+          span /
+          span= page.manual_group
+        .page-topline
+          span.version-tag= '适用 v' + manual.version
+          button#print-page(type="button") 打印 / 存为 PDF
+        h1= page.title
+        p.page-description= page.description
+        details.mobile-toc
+          summary 本页目录
+          nav#mobile-toc-links(aria-label="本页目录")
+        article.manual-article!= page.content
+        footer.page-footer
+          p= '最后整理：' + manual.updated + ' · 以实际安装版本与设备配置为准'
+          nav.page-pagination(aria-label="前后章节")
+            if previous
+              a(href=url_for(previous.href))
+                small 上一节
+                strong= previous.title
+            if next
+              a(href=url_for(next.href))
+                small 下一节
+                strong= next.title
+      aside.manual-toc
+        strong 本页目录
+        nav#toc-links(aria-label="当前页面目录")
+        a.back-top(href="#manual-content") 回到顶部
+    dialog#manual-search-dialog(aria-labelledby="manual-search-title")
+      .search-heading
+        h2#manual-search-title 搜索使用手册
+        button#manual-search-close(type="button" aria-label="关闭搜索") 关闭
+      label.sr-only(for="manual-search-input") 关键词
+      input#manual-search-input(type="search" placeholder="例如：BLOB、比例尺、跨取图、RESET" autocomplete="off")
+      p#manual-search-status(role="status" aria-live="polite") 输入关键词查找章节与参数说明
+      ol#manual-search-results
+    script(type="application/ld+json")!= JSON.stringify({'@context':'https://schema.org','@type':'TechArticle',headline:page.title,description:page.description,inLanguage:'zh-CN',dateModified:manual.updated,url:canonical}).replace(/</g,'\u003c')

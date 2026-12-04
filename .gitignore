@@ -1,2 +1,9 @@
 node_modules/
 .vercel/
+
+# Generated output and local Hexo cache (historically tracked files are left unchanged).
+public/
+db.json
+.deploy_git/
+
+_multiconfig.yml

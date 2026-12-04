@@ -1,0 +1,156 @@
+{
+  "version": "0.33.86",
+  "updated": "2026-12-04",
+  "groups": [
+    {
+      "title": "开始使用",
+      "items": [
+        {
+          "title": "VisionFlow 使用手册",
+          "href": "/visionflow/"
+        },
+        {
+          "title": "安装与部署",
+          "href": "/visionflow/install/"
+        },
+        {
+          "title": "十分钟入门",
+          "href": "/visionflow/quick-start/"
+        },
+        {
+          "title": "RUN / STOP / RESET",
+          "href": "/visionflow/operation/"
+        },
+        {
+          "title": "工程、备份与快捷方式",
+          "href": "/visionflow/projects/"
+        }
+      ]
+    },
+    {
+      "title": "采集与流程",
+      "items": [
+        {
+          "title": "相机与多次取图",
+          "href": "/visionflow/cameras/"
+        },
+        {
+          "title": "流程连线与批量设置",
+          "href": "/visionflow/flow/"
+        },
+        {
+          "title": "ROI 绘制与编号",
+          "href": "/visionflow/roi/"
+        }
+      ]
+    },
+    {
+      "title": "测量与判定",
+      "items": [
+        {
+          "title": "几何与跨取图计算",
+          "href": "/visionflow/geometry/"
+        },
+        {
+          "title": "比例尺、转换与补偿",
+          "href": "/visionflow/calibration/"
+        },
+        {
+          "title": "独立容差与批量设置",
+          "href": "/visionflow/individual-tolerance/"
+        },
+        {
+          "title": "结果显示与数据位置",
+          "href": "/visionflow/results/"
+        },
+        {
+          "title": "间距、阵列与重复统计",
+          "href": "/visionflow/array-statistics/"
+        },
+        {
+          "title": "3D 基准与计算",
+          "href": "/visionflow/3d/"
+        }
+      ]
+    },
+    {
+      "title": "工具参考",
+      "items": [
+        {
+          "title": "工具索引",
+          "href": "/visionflow/tools/"
+        },
+        {
+          "title": "BLOB 分析",
+          "href": "/visionflow/tools/blob/"
+        },
+        {
+          "title": "卡尺与分中",
+          "href": "/visionflow/tools/caliper/"
+        },
+        {
+          "title": "方向极值点",
+          "href": "/visionflow/tools/extreme/"
+        },
+        {
+          "title": "直线拟合与基准",
+          "href": "/visionflow/tools/line-fit/"
+        },
+        {
+          "title": "矩形目标缺陷",
+          "href": "/visionflow/tools/rectangle-defects/"
+        },
+        {
+          "title": "缺陷工具选择",
+          "href": "/visionflow/tools/defects/"
+        },
+        {
+          "title": "颜色测量与框选取色",
+          "href": "/visionflow/tools/color/"
+        },
+        {
+          "title": "AI、OCR 与条码",
+          "href": "/visionflow/tools/ai-ocr/"
+        }
+      ]
+    },
+    {
+      "title": "通讯与生产",
+      "items": [
+        {
+          "title": "IO 接线与信号输出",
+          "href": "/visionflow/io/"
+        },
+        {
+          "title": "TCP、Modbus 与流程联动",
+          "href": "/visionflow/tcp/"
+        },
+        {
+          "title": "生产计数与设备汇总",
+          "href": "/visionflow/production/"
+        },
+        {
+          "title": "局域网汇总服务器部署",
+          "href": "/visionflow/server/"
+        },
+        {
+          "title": "第三方上报 JSON",
+          "href": "/visionflow/api/"
+        }
+      ]
+    },
+    {
+      "title": "维护与版本",
+      "items": [
+        {
+          "title": "常见问题",
+          "href": "/visionflow/troubleshooting/"
+        },
+        {
+          "title": "版本记录与使用范围",
+          "href": "/visionflow/releases/"
+        }
+      ]
+    }
+  ]
+}
