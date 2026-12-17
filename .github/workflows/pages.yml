@@ -1,0 +1,63 @@
+name: Deploy Hexo to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Hexo for the GitHub Pages domain
+        run: npm run build -- --config _config.yml,_config.github-pages.yml
+      - name: Check Markdown
+        run: npm run test:markdown
+      - name: Check styles
+        run: npm run test:styles
+      - name: Check core and hidden-page rules
+        run: npm run test:core
+      - name: Check manual
+        run: npm run test:manual
+      - name: Check website presentation
+        run: npm run test:site
+      - name: Upload generated website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

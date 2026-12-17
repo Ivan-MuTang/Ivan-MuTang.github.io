@@ -40,3 +40,9 @@ hidden: true 的文章不进入首页和公开资料列表，仍通过原网址�
   git push
 默认推送到origin1的master，由Vercel自动构建。原origin仓库保留，但不作为网站默认推送目标。
 发布前推荐npm run build、npm run test:manual和npm run test:site；遇到检查失败或远端分支冲突时先处理，不使用强制推送。
+
+双站点自动部署（2026-12-17）
+每次推送origin1/master同时触发Vercel与GitHub Pages，两边分别构建同一份源码，完成时间可能不同。
+Vercel继续按vercel.json执行npm ci和npm run build，发布到jisicn.top。
+GitHub Pages由.github/workflows/pages.yml使用Node.js 22构建，叠加_config.github-pages.yml，将public上传并部署到ivan-mutang.github.io；仓库Pages来源应为GitHub Actions。
+Pages流程会运行markdown/styles/core/manual/site检查，失败时不部署。public仍只在构建时生成，不提交。两边各自使用正确的站点地址，原文章链接和隐藏规则保持。
