@@ -1,9 +1,21 @@
 node_modules/
 .vercel/
 
-# Generated output and local Hexo cache (historically tracked files are left unchanged).
+# Generated output and local Hexo cache.
 public/
 db.json
 .deploy_git/
 
 _multiconfig.yml
+
+# Local Obsidian vault settings and plugins (any depth).
+.obsidian/
+.trash/
+
+# Local editor/OS and package-manager output.
+.DS_Store
+Thumbs.db
+Desktop.ini
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -18,7 +18,7 @@ VisionFlow 电子说明书维护
 发布：向现有 GitHub 仓库的生产分支推送，Vercel 继续运行 npm ci 和 npm run build，输出 public。
 本次不更换主题、不升级依赖、不改变原文章短链接；原 Releases 旧地址 /sk3sbo/ 保留兼容跳转。
 
-public、db.json 和 .deploy_git 为本地生成内容。历史上已跟踪的文件本次不批量删除；后续清理版本库前另行确认。
+public、db.json、.deploy_git 和任意层级的 .obsidian/.trash 只保留本地，已移出Git跟踪并加入忽略规则。网站发布只提交源码，由Vercel重建public；不要强制添加这些已忽略的本地文件。
 
 官网页面维护（2026-12-04）
 首页固定区域：themes/butterfly/layout/includes/company-home.pug。
@@ -30,3 +30,13 @@ hidden: true 的文章不进入首页和公开资料列表，仍通过原网址�
 文章、隐藏规则和手册检查：npm run test:core、npm run test:site、npm run test:manual（先构建）。
 当前实际自动部署仓库：origin1（Ivan-MuTang/Ivan-MuTang.github.io），master 分支连接现有 Vercel 网站。
 调整前备份位于同级 blog-backups/before-professional-redesign-20261204-134644；本地 Git 恢复标签同名 backup/before-professional-redesign-20261204-134644。
+
+日常直接推送（2026-12-17整理）
+在D:\Work\OneDrive\文档\blog修改并保存后，在该目录打开Git Bash：
+  git status
+  git add .
+  git diff --cached --stat
+  git commit -m "更新网站内容"
+  git push
+默认推送到origin1的master，由Vercel自动构建。原origin仓库保留，但不作为网站默认推送目标。
+发布前推荐npm run build、npm run test:manual和npm run test:site；遇到检查失败或远端分支冲突时先处理，不使用强制推送。
